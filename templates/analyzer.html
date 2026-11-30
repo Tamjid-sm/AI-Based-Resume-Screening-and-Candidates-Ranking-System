@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Analyzer{% endblock %}
+{% block content %}
+<section class="section">
+  <h2 class="title">Resume Analyzer</h2>
+  <p class="sub">Upload one or more PDF resumes and paste the job description.</p>
+
+  {% for s in skipped %}<div class="alert">{{ s }}</div>{% endfor %}
+
+  <form class="panel" method="post" action="{{ url_for('analyzer') }}" enctype="multipart/form-data" id="analyzeForm">
+    <label class="drop" for="resume">
+      <span class="drop-icon">&#128228;</span>
+      <b id="fileName">Click to choose PDF resumes (you can select many)</b>
+      <input type="file" id="resume" name="resume" accept=".pdf" multiple required hidden>
+    </label>
+    <label class="lbl" for="jd">Job description</label>
+    <textarea id="jd" name="job_description" rows="8" required placeholder="Example: Need a Python and Flask developer with SQL, 2 years of experience, RUET graduate...">{{ job_description }}</textarea>
+
+    <div class="marking-panel">
+      <div class="marking-heading">
+        <div>
+          <h3>Customize Marking System</h3>
+          <p>Set how much each category contributes to the final candidate score.</p>
+        </div>
+        <span class="default-tag">Default: 50 / 15 / 35</span>
+      </div>
+      <div class="marking-grid">
+        <label class="weight-field" for="skillWeight">
+          <span>Skills <small>(%)</small></span>
+          <input type="number" id="skillWeight" name="skill_weight" min="0" max="100" step="1" value="{{ marking_weights.skills }}" required>
+        </label>
+        <label class="weight-field" for="universityWeight">
+          <span>University <small>(%)</small></span>
+          <input type="number" id="universityWeight" name="university_weight" min="0" max="100" step="1" value="{{ marking_weights.university }}" required>
+        </label>
+        <label class="weight-field" for="experienceWeight">
+          <span>Experience <small>(%)</small></span>
+          <input type="number" id="experienceWeight" name="experience_weight" min="0" max="100" step="1" value="{{ marking_weights.experience }}" required>
+        </label>
+      </div>
+      <div class="weight-total">
+        <span>Total marking weight</span>
+        <strong id="weightTotal">100%</strong>
+      </div>
+      <p class="weight-hint">The three values must add up to exactly 100%. Example: Skills 70, University 10, Experience 20.</p>
+      <p class="weight-error" id="weightError" role="alert" hidden>Please make sure all values are between 0 and 100 and their total is exactly 100%.</p>
+    </div>
+
+    <button class="btn" type="submit" id="submitBtn">Analyze resumes</button>
+  </form>
+
+  {% if results %}
+  <h2 class="title mt">Candidate Ranking</h2>
+  <div class="rank-list">
+    {% for c in results %}
+    <div class="rank-row"><span class="rank-no">#{{ loop.index }}</span><b>{{ c.name }}</b><span class="rank-score">{{ c.overall_score }}%</span></div>
+    {% endfor %}
+  </div>
+
+  {% for c in results %}
+  <div class="result">
+    <div class="result-top">
+      <div class="ring big" data-score="{{ c.overall_score }}"><span>{{ c.overall_score }}%</span></div>
+      <div>
+        <h3>#{{ loop.index }} {{ c.name }}</h3>
+        <p>&#128231; {{ c.email }}</p>
+        <p>&#128222; {{ c.phone }}</p>
+        <p class="muted">{{ c.filename }}</p>
+      </div>
+    </div>
+
+    <div class="score-breakdown-label">Score breakdown using your selected marking weights</div>\n    <div class="bars">
+      <div><span>Skills</span><div class="bar"><i style="width:{{ (c.skill_score / marking_weights.skills * 100) if marking_weights.skills else 0 }}%"></i></div><b>{{ c.skill_score }} / {{ marking_weights.skills }}</b></div>
+      <div><span>University</span><div class="bar"><i style="width:{{ (c.university_score / marking_weights.university * 100) if marking_weights.university else 0 }}%"></i></div><b>{{ c.university_score }} / {{ marking_weights.university }}</b></div>
+      <div><span>Experience</span><div class="bar"><i style="width:{{ (c.experience_score / marking_weights.experience * 100) if marking_weights.experience else 0 }}%"></i></div><b>{{ c.experience_score }} / {{ marking_weights.experience }}</b></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h3>Matched skills ({{ c.matched_skills_percentage }}%)</h3>
+        <div class="chips">{% for s in c.matched_skills %}<span class="chip ok">{{ s }}</span>{% else %}<p>None matched.</p>{% endfor %}</div></div>
+      <div class="card"><h3>Missing skills</h3>
+        <div class="chips">{% for s in c.missing_skills %}<span class="chip bad">{{ s }}</span>{% else %}<p>Nothing missing.</p>{% endfor %}</div></div>
+    </div>
+    <div class="card"><h3>All skills in resume</h3>
+      <div class="chips">{% for s in c.cv_skills %}<span class="chip">{{ s }}</span>{% else %}<p>No known skills found.</p>{% endfor %}</div></div>
+    <div class="grid2">
+      <div class="card"><h3>University: {{ c.matched_university }}</h3>
+        <div class="chips">{% for u in c.cv_universities %}<span class="chip ok">{{ u }}</span>{% else %}<p>No known university found.</p>{% endfor %}</div></div>
+      <div class="card"><h3>Experience</h3>
+        {% for e in c.experience %}<p>{{ e }}</p>{% else %}<p>No experience line found.</p>{% endfor %}</div>
+    </div>
+    <div class="card"><h3>Education</h3>
+      {% for e in c.education %}<p>&bull; {{ e }}</p>{% else %}<p>No education lines found.</p>{% endfor %}</div>
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

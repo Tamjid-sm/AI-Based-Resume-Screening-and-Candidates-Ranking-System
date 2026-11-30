@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="section">
+  <h2 class="title">About ResumeIQ</h2>
+  <p class="sub">An AI based resume screening system made to save recruiters time.</p>
+  <div class="grid2">
+    <div class="card c1"><h3>Our goal</h3><p>Help recruiters shortlist candidates faster by reading many resumes at once and ranking them against a job description.</p></div>
+    <div class="card c2"><h3>Technology</h3><p>Python and Flask on the server, PyPDF2 to read PDFs, regular expressions for extraction, and HTML, CSS and JavaScript for the interface.</p></div>
+  </div>
+  <div class="chips center-chips">
+    <span class="chip ok">Python</span><span class="chip ok">Flask</span><span class="chip ok">PyPDF2</span><span class="chip ok">Regex</span><span class="chip ok">HTML</span><span class="chip ok">CSS</span><span class="chip ok">JavaScript</span>
+  </div>
+</section>
+{% endblock %}

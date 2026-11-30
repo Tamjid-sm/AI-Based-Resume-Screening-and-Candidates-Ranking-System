@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge">Smart hiring starts here</span>
+    <h1>Screen and rank resumes in <span class="grad">seconds</span></h1>
+    <p>Upload many PDF resumes at once, paste a job description, and ResumeIQ extracts each candidate's details, scores them and ranks the best match first.</p>
+    <div class="btn-row">
+      <a class="btn" href="{{ url_for('analyzer') }}">Screen resumes</a>
+      <a class="btn btn-ghost" href="{{ url_for('how_it_works') }}">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="ring" data-score="87"><span>87%</span></div>
+    <p class="center"><b>Rank 1 candidate</b></p>
+    <div class="chips"><span class="chip ok">python</span><span class="chip ok">flask</span><span class="chip ok">sql</span><span class="chip bad">docker</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">What it extracts</h2>
+  <div class="grid3">
+    <div class="card c1"><div class="icon">&#128231;</div><h3>Contact details</h3><p>Name, email and Bangladeshi phone number from every resume.</p></div>
+    <div class="card c2"><div class="icon">&#127919;</div><h3>Skills match</h3><p>Compares resume skills with the skills the job requires.</p></div>
+    <div class="card c3"><div class="icon">&#127891;</div><h3>Education and university</h3><p>Finds degrees and checks the required university.</p></div>
+    <div class="card c4"><div class="icon">&#128188;</div><h3>Experience</h3><p>Detects lines such as "3 years of experience".</p></div>
+    <div class="card c1"><div class="icon">&#128202;</div><h3>Overall score</h3><p>Skills 50, university 15 and experience 35 points.</p></div>
+    <div class="card c2"><div class="icon">&#127942;</div><h3>Auto ranking</h3><p>Candidates are sorted from highest to lowest score.</p></div>
+  </div>
+</section>
+
+<section class="section stats">
+  <div><b class="count" data-to="25">0</b><span>Skills tracked</span></div>
+  <div><b class="count" data-to="7">0</b><span>Universities</span></div>
+  <div><b class="count" data-to="100">0</b><span>Total points</span></div>
+  <div><b class="count" data-to="5">0</b><span>Seconds per resume</span></div>
+</section>
+{% endblock %}

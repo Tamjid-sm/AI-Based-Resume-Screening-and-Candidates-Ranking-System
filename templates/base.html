@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ResumeIQ{% endblock %} | AI Resume Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="{{ url_for('home') }}"><span class="logo-dot">AI</span> ResumeIQ</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <nav class="nav" id="nav">
+      <a href="{{ url_for('home') }}" class="{{ 'active' if page=='home' }}">Home</a>
+      <a href="{{ url_for('analyzer') }}" class="{{ 'active' if page=='analyzer' }}">Analyzer</a>
+      <a href="{{ url_for('how_it_works') }}" class="{{ 'active' if page=='how' }}">How It Works</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if page=='about' }}">About</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if page=='contact' }}">Contact</a>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h4>ResumeIQ</h4><p>AI based resume screening system. Upload PDF resumes, compare them with a job description and get ranked candidates.</p></div>
+      <div><h4>Pages</h4><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('analyzer') }}">Analyzer</a><a href="{{ url_for('how_it_works') }}">How It Works</a><a href="{{ url_for('about') }}">About</a><a href="{{ url_for('contact') }}">Contact</a></div>
+      <div><h4>Built with</h4><p>Python, Flask, PyPDF2, HTML, CSS and JavaScript</p></div>
+    </div>
+    <p class="copy">&copy; 2026 ResumeIQ. All rights reserved.</p>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}How It Works{% endblock %}
+{% block content %}
+<section class="section">
+  <h2 class="title">How It Works</h2>
+  <p class="sub">From PDF upload to ranked candidates in four steps.</p>
+  <div class="grid4">
+    <div class="card c1"><div class="step">1</div><h3>Upload</h3><p>Select one or many PDF resumes and paste the job description.</p></div>
+    <div class="card c2"><div class="step">2</div><h3>Extract</h3><p>Text is read from each PDF. Name, email, phone, skills, education, university and experience are found.</p></div>
+    <div class="card c3"><div class="step">3</div><h3>Match</h3><p>Resume skills and university are compared with what the job description asks for.</p></div>
+    <div class="card c4"><div class="step">4</div><h3>Rank</h3><p>Every candidate gets a score out of 100 and the list is sorted best first.</p></div>
+  </div>
+  <div class="panel formula">
+    <h3>Overall score (100 points)</h3>
+    <div class="chips center-chips"><span class="chip ok">Skills: 50</span><span class="chip ok">University: 15</span><span class="chip ok">Experience: 35</span></div>
+    <p class="muted" style="margin-top:14px">If the job description names no university, the 15 university points are given to everyone.</p>
+  </div>
+</section>
+{% endblock %}
